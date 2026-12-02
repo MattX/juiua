@@ -1,0 +1,19 @@
+[package]
+name = "kernel-uiua"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Uiua kernel for the notebook"
+
+[dependencies]
+notebook-core = { path = "../notebook-core" }
+# Pinned: Uiua makes breaking changes between versions, and the version is shown in the UI.
+uiua = { version = "=0.19.1", default-features = false, features = ["gif", "apng", "image", "audio_encode", "csv", "json5", "fft", "compress", "ga"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+parking_lot = "0.12"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uiua = { version = "=0.19.1", default-features = false, features = ["web", "gif", "apng", "image", "audio_encode", "csv", "json5", "fft", "compress", "ga"] }
+# Uiua's `web` feature reads `performance.now()` but doesn't enable this web-sys feature itself.
+web-sys = { version = "0.3", features = ["Performance"] }
+getrandom = { version = "0.4", features = ["wasm_js"] }

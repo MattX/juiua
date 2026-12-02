@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>juiua</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2354b0fc'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header id="topbar">
+      <span class="logo">juiua</span>
+      <input id="title" type="text" spellcheck="false" placeholder="Untitled notebook" aria-label="Notebook title" />
+      <select id="nb-select" aria-label="Saved notebooks"></select>
+      <button id="nb-new" title="New notebook">New</button>
+      <span class="spacer"></span>
+      <span id="run-state" class="run-state">loading kernel…</span>
+      <button id="run-all" class="primary" title="Run all cells" disabled>▶ Run all</button>
+      <button id="stop" class="danger" title="Stop the running computation" hidden>■ Stop</button>
+      <button id="import" title="Import a source file">Import</button>
+      <button id="export" title="Export as a source file">Export</button>
+      <button id="toggle-inputs" title="Show / hide the inputs panel">Inputs</button>
+      <button id="help-btn" title="Help and shortcuts" aria-label="Help">?</button>
+      <span id="kernel-info" class="kernel-info"></span>
+      <input id="import-file" type="file" hidden />
+    </header>
+    <div id="banner" hidden></div>
+    <div id="layout">
+      <main id="notebook">
+        <div id="cells"></div>
+        <div class="add-end"><button id="add-end">+ Add cell</button></div>
+      </main>
+      <aside id="inputs"></aside>
+    </div>
+    <div id="help" hidden role="dialog" aria-label="Help"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

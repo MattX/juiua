@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/notebook-core", "crates/kernel-uiua", "crates/notebook-wasm"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
